@@ -1,0 +1,112 @@
+<!-- STEP 7: Other Technical Services — Category Detail Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JTC-technologies | Other Technical Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/lang.js" defer></script>
+
+  <style>
+    .category-wrap {
+      padding-top: 120px;
+      padding-left: 40px;
+      padding-right: 40px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .category-title {
+      margin-bottom: 40px;
+    }
+
+    .other-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(145deg, #0e152a, #0a1020);
+      padding: 40px;
+      border-radius: 18px;
+    }
+
+    .other-form input, .other-form textarea {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: none;
+      background: #1a2030;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .other-form button {
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      background: #00aaff;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .other-form button:hover {
+      background: #0088cc;
+    }
+
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand" data-i18n="brand">JTC-technologies</div>
+
+  <nav class="nav">
+    <a href="../index.html" data-i18n="nav_home">Home</a>
+    <a href="#" data-i18n="nav_details">Details</a>
+    <a href="#" data-i18n="nav_projects">Projects</a>
+  </nav>
+
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLanguage('en')">EN</button>
+    <button id="btn-mk" onclick="setLanguage('mk')">MK</button>
+  </div>
+</header>
+
+<section class="category-wrap">
+  <div class="category-title">
+    <h1 data-i18n="other_title">Other Technical Services</h1>
+    <p data-i18n="other_subtitle">Describe your request or project</p>
+  </div>
+
+  <div class="other-form">
+    <input type="text" id="name" placeholder="Your Name" />
+    <input type="email" id="email" placeholder="Your Email" />
+    <textarea id="details" placeholder="Details about your request" rows="6"></textarea>
+    <input type="file" id="upload" />
+    <button onclick="submitRequest()" data-i18n="other_other">Submit Request</button>
+  </div>
+</section>
+
+<div class="phone">📞 076 228 955</div>
+
+<script>
+function submitRequest() {
+  const requestData = {
+    category: 'Other Technical Services',
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    details: document.getElementById('details').value,
+    file: document.getElementById('upload').files[0]?.name || ''
+  };
+
+  console.log('Request Submitted:', requestData);
+  alert('Your request has been submitted!');
+  // Here you can integrate real email sending or backend API
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!-- STEP 5: Software Development — Category Detail Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JTC-technologies | Software Development</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/lang.js" defer></script>
+
+  <style>
+    .category-wrap {
+      padding-top: 120px;
+      padding-left: 40px;
+      padding-right: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .category-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .sub-card {
+      background: linear-gradient(145deg, #0e152a, #0a1020);
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sub-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    }
+
+    .sub-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .sub-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .sub-desc {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .other-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #112040, #0a1020);
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand" data-i18n="brand">JTC-technologies</div>
+
+  <nav class="nav">
+    <a href="../index.html" data-i18n="nav_home">Home</a>
+    <a href="#" data-i18n="nav_details">Details</a>
+    <a href="#" data-i18n="nav_projects">Projects</a>
+  </nav>
+
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLanguage('en')">EN</button>
+    <button id="btn-mk" onclick="setLanguage('mk')">MK</button>
+  </div>
+</header>
+
+<section class="category-wrap">
+  <div class="category-title">
+    <h1 data-i18n="soft_title">Software Development</h1>
+    <p data-i18n="soft_subtitle">Select the type of software service you need</p>
+  </div>
+
+  <div class="sub-grid">
+
+    <div class="sub-card" onclick="goRequest('Website Development')">
+      <div class="sub-icon">🌐</div>
+      <div class="sub-title" data-i18n="soft_website">Website Development</div>
+      <div class="sub-desc" data-i18n="soft_website_desc">Full websites, landing pages, web apps</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Mobile Applications')">
+      <div class="sub-icon">📱</div>
+      <div class="sub-title" data-i18n="soft_mobile">Mobile Applications</div>
+      <div class="sub-desc" data-i18n="soft_mobile_desc">iOS, Android or cross-platform apps</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Desktop Applications')">
+      <div class="sub-icon">💻</div>
+      <div class="sub-title" data-i18n="soft_desktop">Desktop Applications</div>
+      <div class="sub-desc" data-i18n="soft_desktop_desc">Windows, Mac, or Linux programs</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Custom Software Solutions')">
+      <div class="sub-icon">🛠️</div>
+      <div class="sub-title" data-i18n="soft_custom">Custom Software Solutions</div>
+      <div class="sub-desc" data-i18n="soft_custom_desc">Tailor-made applications for your needs</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Software Maintenance & Support')">
+      <div class="sub-icon">🔧</div>
+      <div class="sub-title" data-i18n="soft_maintenance">Maintenance & Support</div>
+      <div class="sub-desc" data-i18n="soft_maintenance_desc">Updates, bug fixes, improvements</div>
+    </div>
+
+    <div class="sub-card other-card" onclick="goRequest('Other software service')">
+      <div class="sub-icon">❓</div>
+      <div class="sub-title" data-i18n="soft_other">I don’t see what I need</div>
+      <div class="sub-desc" data-i18n="soft_other_desc">Describe your software requirement</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="phone">📞 076 228 955</div>
+
+<script>
+  function goRequest(service) {
+    localStorage.setItem('selectedCategory', 'Software Development');
+    localStorage.setItem('selectedService', service);
+    window.location.href = 'request.html';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+* {
+box-sizing: border-box;
+}
+
+
+body {
+margin: 0;
+font-family: "Segoe UI", sans-serif;
+background: #0b0f1a;
+color: #fff;
+}
+
+
+.top-bar {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+height: 60px;
+background: rgba(10,15,30,0.95);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 20px;
+z-index: 1000;
+}
+
+
+.brand {
+font-weight: bold;
+letter-spacing: 1px;
+}
+
+
+.nav a {
+margin-left: 20px;
+text-decoration: none;
+color: #ccc;
+}
+
+
+.nav a:hover {
+color: #3aa0ff;
+}
+
+
+.lang-switch button {
+margin-left: 10px;
+background: transparent;
+border: 1px solid #3aa0ff;
+color: #3aa0ff;
+padding: 5px 10px;
+border-radius: 6px;
+cursor: pointer;
+}
+
+
+.lang-switch button.active {
+background: #3aa0ff;
+color: #000;
+}
+
+
+.phone {
+position: fixed;
+left: 20px;
+bottom: 20px;
+}

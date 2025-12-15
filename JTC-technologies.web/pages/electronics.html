@@ -1,0 +1,148 @@
+<!-- STEP 4: Electronics & Appliance Repair — Category Detail Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JTC-technologies | Electronics & Repair</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/lang.js" defer></script>
+
+  <style>
+    .category-wrap {
+      padding-top: 120px;
+      padding-left: 40px;
+      padding-right: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .category-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .sub-card {
+      background: linear-gradient(145deg, #0e152a, #0a1020);
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sub-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    }
+
+    .sub-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .sub-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .sub-desc {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .other-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #112040, #0a1020);
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand" data-i18n="brand">JTC-technologies</div>
+
+  <nav class="nav">
+    <a href="../index.html" data-i18n="nav_home">Home</a>
+    <a href="#" data-i18n="nav_details">Details</a>
+    <a href="#" data-i18n="nav_projects">Projects</a>
+  </nav>
+
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLanguage('en')">EN</button>
+    <button id="btn-mk" onclick="setLanguage('mk')">MK</button>
+  </div>
+</header>
+
+<section class="category-wrap">
+  <div class="category-title">
+    <h1 data-i18n="elec_title">Electronics & Appliance Repair</h1>
+    <p data-i18n="elec_subtitle">Select the type of service you need</p>
+  </div>
+
+  <div class="sub-grid">
+
+    <div class="sub-card" onclick="goRequest('Audio systems & speakers')">
+      <div class="sub-icon">🔊</div>
+      <div class="sub-title" data-i18n="elec_audio">Audio Systems</div>
+      <div class="sub-desc" data-i18n="elec_audio_desc">Speakers, amplifiers, sound systems</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Power supplies')">
+      <div class="sub-icon">🔌</div>
+      <div class="sub-title" data-i18n="elec_power">Power Supplies</div>
+      <div class="sub-desc" data-i18n="elec_power_desc">Adapters, chargers, internal PSUs</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Home appliances')">
+      <div class="sub-icon">🧺</div>
+      <div class="sub-title" data-i18n="elec_appliances">Home Appliances</div>
+      <div class="sub-desc" data-i18n="elec_appliances_desc">Small household electronics</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Control boards & PCB')">
+      <div class="sub-icon">🧠</div>
+      <div class="sub-title" data-i18n="elec_pcb">Control Boards & PCB</div>
+      <div class="sub-desc" data-i18n="elec_pcb_desc">Diagnostics and board-level repair</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Wiring & diagnostics')">
+      <div class="sub-icon">🧰</div>
+      <div class="sub-title" data-i18n="elec_wiring">Wiring & Diagnostics</div>
+      <div class="sub-desc" data-i18n="elec_wiring_desc">Fault finding and wiring fixes</div>
+    </div>
+
+    <div class="sub-card" onclick="goRequest('Preventive maintenance')">
+      <div class="sub-icon">🛠️</div>
+      <div class="sub-title" data-i18n="elec_maintenance">Preventive Maintenance</div>
+      <div class="sub-desc" data-i18n="elec_maintenance_desc">Inspection and long-term reliability</div>
+    </div>
+
+    <div class="sub-card other-card" onclick="goRequest('Other electronics service')">
+      <div class="sub-icon">❓</div>
+      <div class="sub-title" data-i18n="elec_other">I don’t see what I need</div>
+      <div class="sub-desc" data-i18n="elec_other_desc">Describe your issue in detail</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="phone">📞 076 228 955</div>
+
+<script>
+  function goRequest(service) {
+    localStorage.setItem('selectedCategory', 'Electronics & Appliance Repair');
+    localStorage.setItem('selectedService', service);
+    window.location.href = 'request.html';
+  }
+</script>
+
+</body>
+</html>

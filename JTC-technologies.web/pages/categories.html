@@ -1,0 +1,102 @@
+<!-- STEP 3: Category Selection Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JTC-technologies | Categories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/lang.js" defer></script>
+
+  <style>
+    .categories {
+      padding-top: 120px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    .cat-card {
+      background: linear-gradient(145deg, #0e152a, #0a1020);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .cat-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .cat-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .cat-desc {
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand" data-i18n="brand">JTC-technologies</div>
+
+  <nav class="nav">
+    <a href="../index.html" data-i18n="nav_home">Home</a>
+    <a href="#" data-i18n="nav_details">Details</a>
+    <a href="#" data-i18n="nav_projects">Projects</a>
+  </nav>
+
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLanguage('en')">EN</button>
+    <button id="btn-mk" onclick="setLanguage('mk')">MK</button>
+  </div>
+</header>
+
+<section class="categories">
+
+  <div class="cat-card" onclick="location.href='electronics.html'">
+    <div class="cat-icon">🔧</div>
+    <div class="cat-title" data-i18n="cat_electronics">Electronics & Appliance Repair</div>
+    <div class="cat-desc" data-i18n="cat_electronics_desc">Diagnostics, repair and servicing of electronic devices.</div>
+  </div>
+
+  <div class="cat-card" onclick="location.href='software.html'">
+    <div class="cat-icon">💻</div>
+    <div class="cat-title" data-i18n="cat_software">Software Development</div>
+    <div class="cat-desc" data-i18n="cat_software_desc">Websites, applications and custom software solutions.</div>
+  </div>
+
+  <div class="cat-card" onclick="location.href='automation.html'">
+    <div class="cat-icon">🤖</div>
+    <div class="cat-title" data-i18n="cat_automation">Automation & Smart Home</div>
+    <div class="cat-desc" data-i18n="cat_automation_desc">Arduino, control systems and smart automation.</div>
+  </div>
+
+  <div class="cat-card" onclick="location.href='other.html'">
+    <div class="cat-icon">🧩</div>
+    <div class="cat-title" data-i18n="cat_other">Other Technical Services</div>
+    <div class="cat-desc" data-i18n="cat_other_desc">Custom requests and special technical projects.</div>
+  </div>
+
+</section>
+
+<div class="phone">📞 076 228 955</div>
+
+</body>
+</html>
